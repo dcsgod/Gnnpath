@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Graph ML Mastery Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf7f2;
+    --surface: #ffffff;
+    --surface2: #f5f0e8;
+    --border: #e8dfd0;
+    --border2: #d4c8b0;
+    --ink: #1c1812;
+    --ink2: #4a3f30;
+    --muted: #9a8c7a;
+    --a1: #c8651a;   /* burnt orange */
+    --a2: #2d6e4e;   /* forest green */
+    --a3: #3b5fa0;   /* slate blue */
+    --a4: #7c3d8f;   /* plum */
+    --a5: #b8292c;   /* deep red */
+    --a6: #1a7a7a;   /* teal */
+    --a7: #8a6c1a;   /* gold */
+    --a8: #4a4a8a;   /* indigo */
+    --font-h: 'DM Serif Display', serif;
+    --font-m: 'DM Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-m);
+    font-size: 12.5px;
+    line-height: 1.7;
+  }
+
+  /* subtle dot grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(200,101,26,0.12) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 64px 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── HEADER ── */
+  header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: start;
+    margin-bottom: 72px;
+    padding-bottom: 40px;
+    border-bottom: 2px solid var(--border2);
+  }
+
+  .header-left {}
+
+  .eyebrow {
+    font-family: var(--font-m);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--a1);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--a1);
+  }
+
+  h1 {
+    font-family: var(--font-h);
+    font-size: clamp(2.8rem, 5.5vw, 5rem);
+    line-height: 1.0;
+    letter-spacing: -1px;
+    color: var(--ink);
+    margin-bottom: 18px;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--a1);
+  }
+
+  .header-desc {
+    color: var(--ink2);
+    font-size: 13px;
+    max-width: 520px;
+    line-height: 1.9;
+  }
+
+  .stat-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-top: 8px;
+  }
+
+  .stat-item {
+    text-align: right;
+    border-right: 3px solid var(--border2);
+    padding-right: 20px;
+  }
+  .stat-item:nth-child(1) { border-color: var(--a1); }
+  .stat-item:nth-child(2) { border-color: var(--a2); }
+  .stat-item:nth-child(3) { border-color: var(--a3); }
+  .stat-item:nth-child(4) { border-color: var(--a4); }
+
+  .stat-n {
+    font-family: var(--font-h);
+    font-size: 2.4rem;
+    line-height: 1;
+    display: block;
+  }
+  .stat-l {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── TIMELINE ── */
+  .tl-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px 32px;
+    margin-bottom: 60px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+  }
+
+  .tl-heading {
+    font-family: var(--font-h);
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--a7);
+    margin-bottom: 18px;
+  }
+
+  .tl-bar {
+    display: flex;
+    height: 28px;
+    border-radius: 4px;
+    overflow: hidden;
+    gap: 3px;
+    margin-bottom: 14px;
+  }
+
+  .tl-seg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    opacity: 0.9;
+  }
+
+  .tl-legs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 28px;
+    margin-top: 14px;
+  }
+  .tl-leg {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    color: var(--ink2);
+  }
+  .tl-sq {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  /* ── PHASE ── */
+  .phase { margin-bottom: 60px; }
+
+  .phase-hdr {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 22px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .phase-tag {
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+  }
+
+  .phase-name {
+    font-family: var(--font-h);
+    font-size: 1.6rem;
+    line-height: 1;
+  }
+
+  .phase-dur {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* phase color themes */
+  .ph1 .phase-tag { background: rgba(200,101,26,0.1); color: var(--a1); }
+  .ph1 .phase-name { color: var(--a1); }
+  .ph2 .phase-tag { background: rgba(45,110,78,0.1); color: var(--a2); }
+  .ph2 .phase-name { color: var(--a2); }
+  .ph3 .phase-tag { background: rgba(59,95,160,0.1); color: var(--a3); }
+  .ph3 .phase-name { color: var(--a3); }
+  .ph4 .phase-tag { background: rgba(124,61,143,0.1); color: var(--a4); }
+  .ph4 .phase-name { color: var(--a4); }
+  .ph5 .phase-tag { background: rgba(184,41,44,0.1); color: var(--a5); }
+  .ph5 .phase-name { color: var(--a5); }
+  .ph6 .phase-tag { background: rgba(26,122,122,0.1); color: var(--a6); }
+  .ph6 .phase-name { color: var(--a6); }
+  .ph7 .phase-tag { background: rgba(138,108,26,0.1); color: var(--a7); }
+  .ph7 .phase-name { color: var(--a7); }
+  .ph8 .phase-tag { background: rgba(74,74,138,0.1); color: var(--a8); }
+  .ph8 .phase-name { color: var(--a8); }
+
+  /* ── CARD GRID ── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(316px, 1fr));
+    gap: 14px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 18px 20px 16px;
+    transition: box-shadow 0.2s, border-color 0.2s, transform 0.2s;
+    position: relative;
+  }
+
+  .card:hover {
+    box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+    border-color: var(--border2);
+    transform: translateY(-2px);
+  }
+
+  /* left accent stripe */
+  .card::after {
+    content: '';
+    position: absolute;
+    left: 0; top: 12px; bottom: 12px;
+    width: 3px;
+    border-radius: 0 2px 2px 0;
+  }
+  .ph1 .card::after { background: var(--a1); }
+  .ph2 .card::after { background: var(--a2); }
+  .ph3 .card::after { background: var(--a3); }
+  .ph4 .card::after { background: var(--a4); }
+  .ph5 .card::after { background: var(--a5); }
+  .ph6 .card::after { background: var(--a6); }
+  .ph7 .card::after { background: var(--a7); }
+  .ph8 .card::after { background: var(--a8); }
+
+  .card-title {
+    font-family: var(--font-h);
+    font-size: 1rem;
+    margin-bottom: 7px;
+    color: var(--ink);
+    padding-left: 10px;
+  }
+
+  .card-desc {
+    color: var(--ink2);
+    font-size: 11.5px;
+    line-height: 1.75;
+    margin-bottom: 12px;
+    padding-left: 10px;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding-left: 10px;
+    margin-bottom: 13px;
+  }
+
+  .chip {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 2px;
+    background: var(--surface2);
+    color: var(--ink2);
+    border: 1px solid var(--border);
+    letter-spacing: 0.3px;
+  }
+
+  .res-list {
+    border-top: 1px solid var(--border);
+    padding-top: 11px;
+    padding-left: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .res {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .res a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.15s;
+    word-break: break-word;
+  }
+  .res a:hover { color: var(--ink); }
+
+  .rt {
+    font-size: 8.5px;
+    padding: 2px 6px;
+    border-radius: 2px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .r-yt    { background: rgba(184,41,44,0.1);   color: var(--a5); }
+  .r-book  { background: rgba(138,108,26,0.12);  color: var(--a7); }
+  .r-course{ background: rgba(124,61,143,0.1);   color: var(--a4); }
+  .r-paper { background: rgba(45,110,78,0.1);    color: var(--a2); }
+  .r-blog  { background: rgba(200,101,26,0.1);   color: var(--a1); }
+  .r-code  { background: rgba(59,95,160,0.1);    color: var(--a3); }
+
+  /* ── DIVIDER ── */
+  .div {
+    border: none;
+    border-top: 1px dashed var(--border2);
+    margin: 50px 0;
+  }
+
+  /* ── BOOKS PANEL ── */
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px 32px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+  }
+
+  .panel-title {
+    font-family: var(--font-h);
+    font-size: 1.2rem;
+    font-style: italic;
+    margin-bottom: 20px;
+  }
+
+  .book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 10px;
+  }
+
+  .book-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 12px 14px;
+  }
+
+  .book-num {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .book-title {
+    font-size: 12px;
+    color: var(--ink);
+    font-weight: 500;
+    margin-bottom: 3px;
+  }
+
+  .book-note {
+    font-size: 10.5px;
+    color: var(--muted);
+  }
+
+  .channels-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 8px;
+  }
+
+  .ch-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    background: var(--surface2);
+    border-radius: 3px;
+    font-size: 11px;
+    color: var(--ink2);
+  }
+  .ch-item a { color: inherit; text-decoration: none; }
+  .ch-item a:hover { color: var(--ink); }
+
+  footer {
+    text-align: center;
+    padding: 40px 0 8px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+    border-top: 1px solid var(--border);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--a1); }
+
+  @media (max-width: 680px) {
+    header { grid-template-columns: 1fr; }
+    .stat-stack { flex-direction: row; flex-wrap: wrap; }
+    .stat-item { text-align: left; border-right: none; border-left: 3px solid; padding-left: 12px; padding-right: 0; }
+    h1 { font-size: 2.5rem; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ═══════════════ HEADER ═══════════════ -->
+<header>
+  <div class="header-left">
+    <div class="eyebrow">Complete Learning Roadmap</div>
+    <h1>Graph <em>Machine</em><br>Learning</h1>
+    <p class="header-desc">From graph theory fundamentals through GCN, GAT, GraphSAGE, Graph Transformers, generative graph models, to real-world applications in molecules, social networks, and knowledge graphs.</p>
+  </div>
+  <div class="stat-stack">
+    <div class="stat-item">
+      <span class="stat-n" style="color:var(--a1)">8</span>
+      <span class="stat-l">Phases</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-n" style="color:var(--a2)">55+</span>
+      <span class="stat-l">Topics</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-n" style="color:var(--a3)">~16</span>
+      <span class="stat-l">Months</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-n" style="color:var(--a4)">90+</span>
+      <span class="stat-l">Resources</span>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════ TIMELINE ═══════════════ -->
+<div class="tl-wrap">
+  <div class="tl-heading">— Estimated Timeline Overview</div>
+  <div class="tl-bar">
+    <div class="tl-seg" style="flex:1;background:rgba(200,101,26,0.2);color:var(--a1);">P1</div>
+    <div class="tl-seg" style="flex:1;background:rgba(45,110,78,0.2);color:var(--a2);">P2</div>
+    <div class="tl-seg" style="flex:2;background:rgba(59,95,160,0.2);color:var(--a3);">P3</div>
+    <div class="tl-seg" style="flex:2;background:rgba(124,61,143,0.2);color:var(--a4);">P4</div>
+    <div class="tl-seg" style="flex:2;background:rgba(184,41,44,0.2);color:var(--a5);">P5</div>
+    <div class="tl-seg" style="flex:2;background:rgba(26,122,122,0.2);color:var(--a6);">P6</div>
+    <div class="tl-seg" style="flex:3;background:rgba(138,108,26,0.2);color:var(--a7);">P7</div>
+    <div class="tl-seg" style="flex:2;background:rgba(74,74,138,0.2);color:var(--a8);">P8</div>
+  </div>
+  <div class="tl-legs">
+    <div class="tl-leg"><div class="tl-sq" style="background:var(--a1)"></div>P1: Graph Theory (3w)</div>
+    <div class="tl-leg"><div class="tl-sq" style="background:var(--a2)"></div>P2: Classical Graph ML (3w)</div>
+    <div class="tl-leg"><div class="tl-sq" style="background:var(--a3)"></div>P3: Graph Neural Networks (6w)</div>
+    <div class="tl-leg"><div class="tl-sq" style="background:var(--a4)"></div>P4: Advanced GNN Models (6w)</div>
+    <div class="tl-leg"><div class="tl-sq" style="background:var(--a5)"></div>P5: Scalability & Training (5w)</div>
+    <div class="tl-leg"><div class="tl-sq" style="background:var(--a6)"></div>P6: Graph Transformers (5w)</div>
+    <div class="tl-leg"><div class="tl-sq" style="background:var(--a7)"></div>P7: Generative Graph Models (8w)</div>
+    <div class="tl-leg"><div class="tl-sq" style="background:var(--a8)"></div>P8: Applications & Frontiers (6w)</div>
+  </div>
+</div>
+
+<!-- ═══════════════ PHASE 1 ═══════════════ -->
+<div class="phase ph1">
+  <div class="phase-hdr">
+    <span class="phase-tag">Phase 01</span>
+    <span class="phase-name">Graph Theory & Mathematical Foundations</span>
+    <span class="phase-dur">~3 weeks</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-title">Graph Theory Fundamentals</div>
+      <div class="card-desc">The mathematical vocabulary that underpins all of graph ML — you can't skip this.</div>
+      <div class="chips">
+        <span class="chip">Nodes, Edges, Adjacency</span>
+        <span class="chip">Directed vs Undirected</span>
+        <span class="chip">Weighted Graphs</span>
+        <span class="chip">Degree & Degree Distribution</span>
+        <span class="chip">Paths & Connectivity</span>
+        <span class="chip">Trees & DAGs</span>
+        <span class="chip">Bipartite Graphs</span>
+        <span class="chip">Hypergraphs</span>
+      </div>
+      <div class="res-list">
+        <div class="res"><span class="rt r-book">BOOK</span><a href="https://www.cs.cornell.edu/home/kleinber/networks-book/">Networks, Crowds & Markets — Easley & Kleinberg (free)</a></div>
+        <div class="res"><span class="rt r-yt">YT</span><a href="https://www.youtube.com/playlist?list=PLDV1uiZdUkDkMFbFLSuGKdJwMBOEL4Hh_">Graph Theory — William Fiset (YouTube)</a></div>
+        <div class="res"><span class="rt r-course">COURSE</span><a href="https://www.coursera.org/learn/graphs">Coursera: Graph Theory & Algorithms</a></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Graph Representations</div>
+      <div class="card-desc">Different ways to store and compute with graphs — critical for efficient GNN implementation.</div>
+      <div class="chips">
+        <span class="chip">Adjacency Matrix</span>
+        <span class="chip">Adjacency List</span>
+        <span class="chip">Incidence Matrix</span>
+        <span class="chip">Edge List Format</span>
+        <span class="chip">Sparse Representations (COO, CSR)</span>
+        <span class="chip">Laplacian Matrix</span>
+      </div>
+      <div class="res-list">
+        <div class="res"><span class="rt r-blog">BLOG</span><a href="https://distill.pub/2021/gnn-intro/">Distill.pub: A Gentle Intro to GNNs</a></div>
+        <div class="res"><span class="rt r-code">CODE</span><a href="https://networkx.org/documentation/stable/tutorial.html">NetworkX Tutorial (Python)</a></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Spectral Graph Theory</div>
+      <div class="card-desc">Eigenvalue analysis of the Laplacian — the mathematical backbone of spectral GNNs.</div>
+      <div class="chips">
+        <span class="chip">Graph Laplacian</span>
+        <span class="chip">Normalized Laplacian</span>
+        <span class="chip">Eigendecomposition</span>
+        <span class="chip">Graph Fourier Transform</span>
+        <span class="chip">Spectral Clustering</span>
+        <span class="chip">Chebyshev Polynomials</span>
+        <span class="chip">Smoothness on Graphs</span>
+      </div>
+      <div class="res-list">
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/1812.04202">Ortega et al.: Graph Signal Processing Survey</a></div>
+        <div class="res"><span class="rt r-blog">BLOG</span><a href="https://towardsdatascience.com/spectral-graph-convolution-explained-and-implemented-step-by-step-2191c3f9df21">Spectral Graph Convolution — Step by Step</a></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Graph Algorithms</div>
+      <div class="card-desc">Classic algorithms that inform GNN design choices and serve as baselines.</div>
+      <div class="chips">
+        <span class="chip">BFS / DFS</span>
+        <span class="chip">Shortest Paths (Dijkstra, BFS)</span>
+        <span class="chip">PageRank</span>
+        <span class="chip">Connected Components</span>
+        <span class="chip">Minimum Spanning Tree</span>
+        <span class="chip">Community Detection (Louvain)</span>
+        <span class="chip">Graph Isomorphism</span>
+      </div>
+      <div class="res-list">
+        <div class="res"><span class="rt r-yt">YT</span><a href="https://www.youtube.com/watch?v=09_LlHjoEiY">Graph Algorithms — William Fiset (YT)</a></div>
+        <div class="res"><span class="rt r-code">CODE</span><a href="https://github.com/williamfiset/Algorithms">William Fiset: Algorithms GitHub</a></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<hr class="div">
+
+<!-- ═══════════════ PHASE 2 ═══════════════ -->
+<div class="phase ph2">
+  <div class="phase-hdr">
+    <span class="phase-tag">Phase 02</span>
+    <span class="phase-name">Classical Graph Machine Learning</span>
+    <span class="phase-dur">~3 weeks</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-title">Node & Graph Kernels</div>
+      <div class="card-desc">Pre-neural approaches to computing similarity between graphs and nodes.</div>
+      <div class="chips">
+        <span class="chip">Random Walk Kernels</span>
+        <span class="chip">Weisfeiler-Lehman (WL) Kernel</span>
+        <span class="chip">Graphlet Kernels</span>
+        <span class="chip">Shortest-Path Kernels</span>
+        <span class="chip">Graph Edit Distance</span>
+      </div>
+      <div class="res-list">
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://jmlr.csail.mit.edu/papers/v12/shervashidze11a.html">Shervashidze et al.: WL Graph Kernels (2011)</a></div>
+        <div class="res"><span class="rt r-blog">BLOG</span><a href="https://towardsdatascience.com/graph-kernels-9c8f1d7c7ba0">Graph Kernels Overview</a></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Network Embeddings (DeepWalk / Node2Vec)</div>
+      <div class="card-desc">Random-walk-based methods that brought Word2Vec ideas to graphs.</div>
+      <div class="chips">
+        <span class="chip">Random Walk Sampling</span>
+        <span class="chip">DeepWalk</span>
+        <span class="chip">Node2Vec (BFS/DFS bias)</span>
+        <span class="chip">LINE</span>
+        <span class="chip">Metapath2Vec</span>
+        <span class="chip">Skip-gram on graphs</span>
+      </div>
+      <div class="res-list">
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/1403.6652">Perozzi et al.: DeepWalk (2014)</a></div>
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/1607.00653">Grover & Leskovec: Node2Vec (2016)</a></div>
+        <div class="res"><span class="rt r-yt">YT</span><a href="https://www.youtube.com/watch?v=YrhBZUtgG4E">CS224W: Node Embeddings (Stanford YT)</a></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Matrix Factorization Methods</div>
+      <div class="card-desc">Embedding graphs via factorization of adjacency and Laplacian matrices.</div>
+      <div class="chips">
+        <span class="chip">SVD on Adjacency Matrix</span>
+        <span class="chip">Laplacian Eigenmaps</span>
+        <span class="chip">HOPE</span>
+        <span class="chip">GraRep</span>
+        <span class="chip">Link Prediction via MF</span>
+        <span class="chip">NMF for Communities</span>
+      </div>
+      <div class="res-list">
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/1611.07308">Qiu et al.: Network Embedding as Matrix Factorization</a></div>
+        <div class="res"><span class="rt r-course">COURSE</span><a href="https://web.stanford.edu/class/cs224w/">Stanford CS224W (free lectures)</a></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Graph Tasks & Evaluation</div>
+      <div class="card-desc">The standard task taxonomy for graph ML — every paper operates in this space.</div>
+      <div class="chips">
+        <span class="chip">Node Classification</span>
+        <span class="chip">Link Prediction</span>
+        <span class="chip">Graph Classification</span>
+        <span class="chip">Graph Regression</span>
+        <span class="chip">Community Detection</span>
+        <span class="chip">Graph Generation</span>
+        <span class="chip">Transductive vs Inductive</span>
+      </div>
+      <div class="res-list">
+        <div class="res"><span class="rt r-blog">BLOG</span><a href="https://distill.pub/2021/gnn-intro/">Distill: GNN Introduction (Tasks Section)</a></div>
+        <div class="res"><span class="rt r-code">CODE</span><a href="https://ogb.stanford.edu/">Open Graph Benchmark (OGB) — Datasets</a></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<hr class="div">
+
+<!-- ═══════════════ PHASE 3 ═══════════════ -->
+<div class="phase ph3">
+  <div class="phase-hdr">
+    <span class="phase-tag">Phase 03</span>
+    <span class="phase-name">Core Graph Neural Networks</span>
+    <span class="phase-dur">~6 weeks</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-title">Message Passing Framework (MPNN)</div>
+      <div class="card-desc">The unifying abstraction behind virtually every GNN — understand this and you understand them all.</div>
+      <div class="chips">
+        <span class="chip">Message Function</span>
+        <span class="chip">Aggregation Function</span>
+        <span class="chip">Update Function</span>
+        <span class="chip">Readout / Pooling</span>
+        <span class="chip">Neighborhood Aggregation</span>
+        <span class="chip">K-hop Receptive Field</span>
+        <span class="chip">Permutation Invariance</span>
+      </div>
+      <div class="res-list">
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/1704.01212">Gilmer et al.: MPNN (2017)</a></div>
+        <div class="res"><span class="rt r-blog">BLOG</span><a href="https://distill.pub/2021/gnn-intro/">Distill: A Gentle Intro to GNNs</a></div>
+        <div class="res"><span class="rt r-yt">YT</span><a href="https://www.youtube.com/watch?v=uFLeKkXWq2c">CS224W Lecture: GNN Model (Stanford)</a></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Spectral GNNs (ChebNet, GCN)</div>
+      <div class="card-desc">The first wave of GNNs — convolutions defined in the spectral domain of the graph Laplacian.</div>
+      <div class="chips">
+        <span class="chip">Spectral Convolution</span>
+        <span class="chip">ChebNet (Chebyshev Filters)</span>
+        <span class="chip">GCN (Kipf & Welling)</span>
+        <span class="chip">Semi-supervised Node Classification</span>
+        <span class="chip">Symmetric Normalization</span>
+        <span class="chip">Renormalization Trick</span>
+      </div>
+      <div class="res-list">
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/1609.02907">Kipf & Welling: GCN (2016) — the classic</a></div>
+        <div class="res"><span class="rt r-blog">BLOG</span><a href="https://tkipf.github.io/graph-convolutional-networks/">Kipf: GCN Blog Post</a></div>
+        <div class="res"><span class="rt r-yt">YT</span><a href="https://www.youtube.com/watch?v=VyIOfIglrUM">GCN from Scratch (Pytorch Geometric YT)</a></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">GraphSAGE</div>
+      <div class="card-desc">Inductive learning on graphs via neighborhood sampling — key for scaling to large graphs.</div>
+      <div class="chips">
+        <span class="chip">Inductive Representation Learning</span>
+        <span class="chip">Neighbor Sampling</span>
+        <span class="chip">Mean / LSTM / Pooling Aggregators</span>
+        <span class="chip">Mini-batch Training</span>
+        <span class="chip">Unsupervised Training</span>
+        <span class="chip">Inductive vs Transductive</span>
+      </div>
+      <div class="res-list">
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/1706.02216">Hamilton et al.: GraphSAGE (2017)</a></div>
+        <div class="res"><span class="rt r-code">CODE</span><a href="https://github.com/williamleif/GraphSAGE">Original GraphSAGE Code</a></div>
+        <div class="res"><span class="rt r-yt">YT</span><a href="https://www.youtube.com/watch?v=vinQCnizqDA">Jure Leskovec: GraphSAGE Lecture</a></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Graph Attention Network (GAT)</div>
+      <div class="card-desc">Adaptive, learnable importance weights for neighbors — arguably the most important GNN paper.</div>
+      <div class="chips">
+        <span class="chip">Attention Coefficients</span>
+        <span class="chip">Multi-Head Attention on Graphs</span>
+        <span class="chip">Masked Self-Attention</span>
+        <span class="chip">GAT v2 (Dynamic Attention)</span>
+        <span class="chip">Interpretable Attention</span>
+        <span class="chip">Node Classification Benchmark</span>
+      </div>
+      <div class="res-list">
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/1710.10903">Veličković et al.: GAT (2018)</a></div>
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/2105.14491">Brody et al.: GATv2 (2021)</a></div>
+        <div class="res"><span class="rt r-blog">BLOG</span><a href="https://petar-v.com/GAT/">Petar Veličković: GAT Blog</a></div>
+        <div class="res"><span class="rt r-yt">YT</span><a href="https://www.youtube.com/watch?v=A-yKQamf2Fc">GAT Explained — Aleksa Gordić (YT)</a></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">GIN — Graph Isomorphism Network</div>
+      <div class="card-desc">Theoretically grounded GNN — as powerful as the Weisfeiler-Lehman test. Foundational for expressivity.</div>
+      <div class="chips">
+        <span class="chip">WL Isomorphism Test</span>
+        <span class="chip">Sum Aggregator (vs Mean)</span>
+        <span class="chip">MLP Update Function</span>
+        <span class="chip">GNN Expressivity</span>
+        <span class="chip">Graph-level Tasks</span>
+        <span class="chip">Injectivity Conditions</span>
+      </div>
+      <div class="res-list">
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/1810.00826">Xu et al.: How Powerful are GNNs? GIN (2019)</a></div>
+        <div class="res"><span class="rt r-yt">YT</span><a href="https://www.youtube.com/watch?v=B5y47gWt3co">GIN Paper Explained (Yannic Kilcher)</a></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Graph Pooling</div>
+      <div class="card-desc">Coarsening graphs hierarchically for graph-level prediction tasks.</div>
+      <div class="chips">
+        <span class="chip">Global Mean / Sum / Max Pooling</span>
+        <span class="chip">DiffPool (Differentiable Pooling)</span>
+        <span class="chip">SAGPool (Self-Attention Graph Pooling)</span>
+        <span class="chip">MinCut Pool</span>
+        <span class="chip">Hierarchical GNNs</span>
+        <span class="chip">Set2Set</span>
+      </div>
+      <div class="res-list">
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/1806.08804">Ying et al.: DiffPool (2018)</a></div>
+        <div class="res"><span class="rt r-blog">BLOG</span><a href="https://pytorch-geometric.readthedocs.io/en/latest/notes/introduction.html">PyG: Graph Pooling Docs</a></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<hr class="div">
+
+<!-- ═══════════════ PHASE 4 ═══════════════ -->
+<div class="phase ph4">
+  <div class="phase-hdr">
+    <span class="phase-tag">Phase 04</span>
+    <span class="phase-name">Advanced GNN Architectures</span>
+    <span class="phase-dur">~6 weeks</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-title">Over-smoothing & Over-squashing</div>
+      <div class="card-desc">Core failure modes of deep GNNs — understanding these is essential before building anything serious.</div>
+      <div class="chips">
+        <span class="chip">Over-smoothing Problem</span>
+        <span class="chip">Over-squashing Problem</span>
+        <span class="chip">Depth vs Performance</span>
+        <span class="chip">Bottleneck Analysis</span>
+        <span class="chip">Skip Connections (ResGNN)</span>
+        <span class="chip">JK-Net (Jumping Knowledge)</span>
+        <span class="chip">DropEdge</span>
+      </div>
+      <div class="res-list">
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/2006.13318">Alon & Yahav: Over-squashing (2021)</a></div>
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/1806.03536">Xu et al.: Jumping Knowledge Networks</a></div>
+        <div class="res"><span class="rt r-blog">BLOG</span><a href="https://towardsdatascience.com/over-smoothing-issue-in-graph-neural-network-c6c46d0fbd82">Over-smoothing in GNNs Explained</a></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Heterogeneous Graph Networks</div>
+      <div class="card-desc">Graphs with multiple node types and edge types — closer to real-world knowledge graphs.</div>
+      <div class="chips">
+        <span class="chip">Heterogeneous Graphs</span>
+        <span class="chip">HAN (Heterogeneous Attention Network)</span>
+        <span class="chip">HGT (Heterogeneous Graph Transformer)</span>
+        <span class="chip">Relation-specific Weights</span>
+        <span class="chip">Metapath-based Aggregation</span>
+        <span class="chip">R-GCN</span>
+      </div>
+      <div class="res-list">
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/1911.06455">Hu et al.: HGT (2020)</a></div>
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/1703.06103">Schlichtkrull et al.: R-GCN (2018)</a></div>
+        <div class="res"><span class="rt r-code">CODE</span><a href="https://pytorch-geometric.readthedocs.io/en/latest/notes/heterogeneous.html">PyG: Heterogeneous Graphs Docs</a></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Temporal & Dynamic Graphs</div>
+      <div class="card-desc">Graphs that evolve over time — critical for social networks, financial graphs, and traffic.</div>
+      <div class="chips">
+        <span class="chip">Snapshot-based Methods</span>
+        <span class="chip">Continuous-Time Dynamic Graphs</span>
+        <span class="chip">TGNN / TGAT</span>
+        <span class="chip">EvolveGCN</span>
+        <span class="chip">Temporal Point Processes</span>
+        <span class="chip">Memory Modules (TGN)</span>
+        <span class="chip">Temporal Link Prediction</span>
+      </div>
+      <div class="res-list">
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/2006.10637">Rossi et al.: Temporal Graph Networks (TGN)</a></div>
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/1911.10904">Xu et al.: TGAT (2020)</a></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Spatial-Temporal GNNs</div>
+      <div class="card-desc">Combining graph structure with time series data — used in traffic forecasting and climate modeling.</div>
+      <div class="chips">
+        <span class="chip">STGCN</span>
+        <span class="chip">DCRNN (Diffusion Convolutional RNN)</span>
+        <span class="chip">WaveNet for Graphs</span>
+        <span class="chip">Traffic Forecasting</span>
+        <span class="chip">Graph + LSTM / Transformer</span>
+        <span class="chip">Point Cloud Processing</span>
+      </div>
+      <div class="res-list">
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/1709.04875">Yu et al.: STGCN (2018)</a></div>
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/1707.01926">Li et al.: DCRNN (2018)</a></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">GNN Expressivity & Theory</div>
+      <div class="card-desc">Understanding what GNNs can and cannot represent — vital for knowing when to apply them.</div>
+      <div class="chips">
+        <span class="chip">WL Test Connection</span>
+        <span class="chip">k-WL Hierarchy</span>
+        <span class="chip">Universal Approximation on Graphs</span>
+        <span class="chip">Higher-Order GNNs</span>
+        <span class="chip">Random Node Features</span>
+        <span class="chip">Distance Encodings</span>
+        <span class="chip">Equivariance & Invariance</span>
+      </div>
+      <div class="res-list">
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/2005.01087">Maron et al.: Universality of GNNs</a></div>
+        <div class="res"><span class="rt r-blog">BLOG</span><a href="https://towardsdatascience.com/expressive-power-of-graph-neural-networks-and-the-weisefeiler-lehman-test-b883db3c7c49">Expressivity of GNNs Explained</a></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Knowledge Graph Embeddings</div>
+      <div class="card-desc">Learning entity and relation representations for multi-relational knowledge graphs.</div>
+      <div class="chips">
+        <span class="chip">TransE / TransR / TransH</span>
+        <span class="chip">RotatE</span>
+        <span class="chip">DistMult / ComplEx</span>
+        <span class="chip">Knowledge Graph Completion</span>
+        <span class="chip">Entity Alignment</span>
+        <span class="chip">Logical Rules Integration</span>
+      </div>
+      <div class="res-list">
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/1412.6575">Yang et al.: DistMult</a></div>
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/1902.10197">Sun et al.: RotatE (2019)</a></div>
+        <div class="res"><span class="rt r-code">CODE</span><a href="https://github.com/thunlp/OpenKE">OpenKE: Knowledge Embedding Library</a></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<hr class="div">
+
+<!-- ═══════════════ PHASE 5 ═══════════════ -->
+<div class="phase ph5">
+  <div class="phase-hdr">
+    <span class="phase-tag">Phase 05</span>
+    <span class="phase-name">Scalability, Training & Frameworks</span>
+    <span class="phase-dur">~5 weeks</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-title">Sampling Methods for Large Graphs</div>
+      <div class="card-desc">Training GNNs on graphs with millions of nodes requires clever sampling strategies.</div>
+      <div class="chips">
+        <span class="chip">Neighbor Sampling (GraphSAGE)</span>
+        <span class="chip">Layer Sampling (LADIES)</span>
+        <span class="chip">Subgraph Sampling (Cluster-GCN)</span>
+        <span class="chip">GraphSAINT (Random Walk)</span>
+        <span class="chip">Historical Embedding</span>
+        <span class="chip">Mini-batch GNNs</span>
+      </div>
+      <div class="res-list">
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/1905.07953">Chiang et al.: Cluster-GCN (2019)</a></div>
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/1907.04931">Zeng et al.: GraphSAINT (2020)</a></div>
+        <div class="res"><span class="rt r-yt">YT</span><a href="https://www.youtube.com/watch?v=ejIr5EO3XRc">CS224W: Scalable GNNs (Stanford)</a></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">PyTorch Geometric (PyG)</div>
+      <div class="card-desc">The de facto standard library for graph deep learning — you'll use this for everything.</div>
+      <div class="chips">
+        <span class="chip">Data & Dataset Classes</span>
+        <span class="chip">MessagePassing Base Class</span>
+        <span class="chip">DataLoader for Graphs</span>
+        <span class="chip">Transforms & Augmentations</span>
+        <span class="chip">Built-in Models (GCN, GAT, GIN...)</span>
+        <span class="chip">Heterogeneous Graph APIs</span>
+        <span class="chip">Large-scale (PyG Sparse)</span>
+      </div>
+      <div class="res-list">
+        <div class="res"><span class="rt r-code">CODE</span><a href="https://pytorch-geometric.readthedocs.io/">PyTorch Geometric Documentation</a></div>
+        <div class="res"><span class="rt r-yt">YT</span><a href="https://www.youtube.com/watch?v=JtDgMMQ5zuE">PyG Tutorial Series (Antonio Longa YT)</a></div>
+        <div class="res"><span class="rt r-code">CODE</span><a href="https://github.com/pyg-team/pytorch_geometric/tree/master/examples">PyG Examples Repo</a></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">DGL (Deep Graph Library)</div>
+      <div class="card-desc">Backend-agnostic graph DL framework — great for custom message passing and distributed training.</div>
+      <div class="chips">
+        <span class="chip">DGLGraph API</span>
+        <span class="chip">Message Passing UDF</span>
+        <span class="chip">Heterogeneous Graphs in DGL</span>
+        <span class="chip">DGL-KE (Knowledge Embedding)</span>
+        <span class="chip">Distributed Training</span>
+        <span class="chip">Benchmark Datasets</span>
+      </div>
+      <div class="res-list">
+        <div class="res"><span class="rt r-code">CODE</span><a href="https://www.dgl.ai/">DGL Official Website & Docs</a></div>
+        <div class="res"><span class="rt r-yt">YT</span><a href="https://www.youtube.com/watch?v=p6ZmoacGmXE">DGL Tutorial (Official YT)</a></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">GNN Training Best Practices</div>
+      <div class="card-desc">Practical tricks that make the difference between a working and a broken GNN.</div>
+      <div class="chips">
+        <span class="chip">Data Splits (Transductive)</span>
+        <span class="chip">Negative Sampling</span>
+        <span class="chip">Batch Normalization on Graphs</span>
+        <span class="chip">Dropout on Edges/Nodes</span>
+        <span class="chip">Label Propagation Tricks</span>
+        <span class="chip">Graph Augmentation</span>
+        <span class="chip">OGB Evaluation Protocol</span>
+      </div>
+      <div class="res-list">
+        <div class="res"><span class="rt r-code">CODE</span><a href="https://ogb.stanford.edu/">Open Graph Benchmark (OGB)</a></div>
+        <div class="res"><span class="rt r-blog">BLOG</span><a href="https://towardsdatascience.com/tips-for-training-graph-neural-networks-df43e0916cfe">Training GNNs: Practical Tips</a></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<hr class="div">
+
+<!-- ═══════════════ PHASE 6 ═══════════════ -->
+<div class="phase ph6">
+  <div class="phase-hdr">
+    <span class="phase-tag">Phase 06</span>
+    <span class="phase-name">Graph Transformers</span>
+    <span class="phase-dur">~5 weeks</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-title">Transformers on Graphs: Motivation</div>
+      <div class="card-desc">Why standard GNNs fail on long-range dependencies and how transformers solve it.</div>
+      <div class="chips">
+        <span class="chip">Long-Range Dependencies</span>
+        <span class="chip">Bottleneck Problem</span>
+        <span class="chip">Positional Encoding on Graphs</span>
+        <span class="chip">Laplacian Eigenvectors as PE</span>
+        <span class="chip">Random Walk PE</span>
+        <span class="chip">Graph vs Sequence Structure</span>
+      </div>
+      <div class="res-list">
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/2003.00982">Dwivedi & Bresson: Generalization of Transformers to Graphs (2021)</a></div>
+        <div class="res"><span class="rt r-blog">BLOG</span><a href="https://towardsdatascience.com/graph-transformer-generalization-of-transformers-to-graphs-1d9a5d98e5cf">Graph Transformers Overview</a></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Graphormer</div>
+      <div class="card-desc">Microsoft's graph transformer that won the OGB molecular challenge — full attention + structural encodings.</div>
+      <div class="chips">
+        <span class="chip">Centrality Encoding</span>
+        <span class="chip">Spatial Encoding (Shortest Path)</span>
+        <span class="chip">Edge Feature Encoding</span>
+        <span class="chip">Full Attention on Graphs</span>
+        <span class="chip">Molecule Property Prediction</span>
+        <span class="chip">Quantum Chemistry Benchmark</span>
+      </div>
+      <div class="res-list">
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/2106.05234">Ying et al.: Graphormer (2021)</a></div>
+        <div class="res"><span class="rt r-yt">YT</span><a href="https://www.youtube.com/watch?v=OA5_aSYSMqc">Graphormer Explained (YT)</a></div>
+        <div class="res"><span class="rt r-code">CODE</span><a href="https://github.com/microsoft/Graphormer">Microsoft Graphormer GitHub</a></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">GPS, SAN & Pure Graph Transformers</div>
+      <div class="card-desc">The next generation: combining local MPNN with global self-attention efficiently.</div>
+      <div class="chips">
+        <span class="chip">GPS (General, Powerful, Scalable)</span>
+        <span class="chip">SAN (Spectral Attention Network)</span>
+        <span class="chip">Exphormer</span>
+        <span class="chip">NodeFormer</span>
+        <span class="chip">Hybrid MPNN + Attention</span>
+        <span class="chip">Sparse Attention on Graphs</span>
+      </div>
+      <div class="res-list">
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/2205.12454">Rampasek et al.: Recipe for a General, Powerful, Scalable GT (GPS)</a></div>
+        <div class="res"><span class="rt r-code">CODE</span><a href="https://github.com/rampasek/GraphGPS">GPS GitHub</a></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Graph Positional & Structural Encodings</div>
+      <div class="card-desc">How to inject structural information into transformers that are blind to graph topology.</div>
+      <div class="chips">
+        <span class="chip">Laplacian Eigenvectors (LapPE)</span>
+        <span class="chip">Random Walk SE (RWSE)</span>
+        <span class="chip">SignNet / BasisNet</span>
+        <span class="chip">Distance Encodings</span>
+        <span class="chip">Cycle Counts</span>
+        <span class="chip">Equivariant PE</span>
+      </div>
+      <div class="res-list">
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/2202.13013">Lim et al.: SignNet / BasisNet (2022)</a></div>
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/2110.07875">Dwivedi et al.: Graph PE Benchmarking</a></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<hr class="div">
+
+<!-- ═══════════════ PHASE 7 ═══════════════ -->
+<div class="phase ph7">
+  <div class="phase-hdr">
+    <span class="phase-tag">Phase 07</span>
+    <span class="phase-name">Generative Graph Models</span>
+    <span class="phase-dur">~8 weeks</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-title">Graph Generation Fundamentals</div>
+      <div class="card-desc">The unique challenges of generating valid, realistic graph structures — combinatorial, discrete, variable-size.</div>
+      <div class="chips">
+        <span class="chip">Sequential vs One-shot Generation</span>
+        <span class="chip">Node/Edge Orderings</span>
+        <span class="chip">Permutation Invariance</span>
+        <span class="chip">Validity Constraints</span>
+        <span class="chip">Graph Evaluation (FCD, NSPDK)</span>
+        <span class="chip">Molecular Validity</span>
+      </div>
+      <div class="res-list">
+        <div class="res"><span class="rt r-blog">BLOG</span><a href="https://lilianweng.github.io/posts/2021-09-28-generative-graph/">Lilian Weng: Generative Graph Models</a></div>
+        <div class="res"><span class="rt r-yt">YT</span><a href="https://www.youtube.com/watch?v=ONQmvvPO5tA">CS224W: Graph Generation (Stanford)</a></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Graph VAEs</div>
+      <div class="card-desc">Variational autoencoders adapted for graph-structured data — encoding topology into latent space.</div>
+      <div class="chips">
+        <span class="chip">VGAE (Variational Graph AE)</span>
+        <span class="chip">Graph Encoder / Decoder</span>
+        <span class="chip">Adjacency Reconstruction</span>
+        <span class="chip">Molecular VAE (JTVAE)</span>
+        <span class="chip">Junction Tree Encoding</span>
+        <span class="chip">Graph2Graph Translation</span>
+        <span class="chip">Disentangled Representations</span>
+      </div>
+      <div class="res-list">
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/1611.07308">Kipf & Welling: VGAE (2016)</a></div>
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/1802.04364">Jin et al.: JTVAE — Molecular Graphs</a></div>
+        <div class="res"><span class="rt r-yt">YT</span><a href="https://www.youtube.com/watch?v=6TiR8VBxMKQ">VGAE Explained (YT)</a></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Graph GANs</div>
+      <div class="card-desc">Adversarial training for graph generation — powerful but notoriously unstable.</div>
+      <div class="chips">
+        <span class="chip">GraphGAN</span>
+        <span class="chip">MolGAN</span>
+        <span class="chip">NetGAN (Random Walk GAN)</span>
+        <span class="chip">Graph Discriminator Design</span>
+        <span class="chip">Permutation Invariant Loss</span>
+        <span class="chip">Graph Wasserstein Distance</span>
+      </div>
+      <div class="res-list">
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/1805.11973">De Cao & Kipf: MolGAN (2018)</a></div>
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/1803.00816">Bojchevski et al.: NetGAN (2018)</a></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Autoregressive Graph Generation</div>
+      <div class="card-desc">Generating graphs node-by-node and edge-by-edge — slow but expressive.</div>
+      <div class="chips">
+        <span class="chip">GraphRNN</span>
+        <span class="chip">GRAN (Graph Recurrent Attention Networks)</span>
+        <span class="chip">DeepGMG</span>
+        <span class="chip">Node/Edge Ordering</span>
+        <span class="chip">BFS Ordering Trick</span>
+        <span class="chip">Sequence-of-decisions Framework</span>
+      </div>
+      <div class="res-list">
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/1802.08773">You et al.: GraphRNN (2018)</a></div>
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/1910.00760">Liao et al.: GRAN (2019)</a></div>
+        <div class="res"><span class="rt r-yt">YT</span><a href="https://www.youtube.com/watch?v=iILMZGk1wyk">GraphRNN Explained (YT)</a></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Diffusion Models for Graphs</div>
+      <div class="card-desc">The state-of-the-art approach to graph generation — denoising diffusion applied to graphs.</div>
+      <div class="chips">
+        <span class="chip">DDPM on Discrete Structures</span>
+        <span class="chip">DiGress</span>
+        <span class="chip">GDSS (Graph Diffusion Score-based)</span>
+        <span class="chip">EDP-GNN</span>
+        <span class="chip">Continuous vs Discrete Diffusion</span>
+        <span class="chip">Drug Discovery Applications</span>
+        <span class="chip">Noise Schedules for Graphs</span>
+      </div>
+      <div class="res-list">
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/2209.14734">Vignac et al.: DiGress (2022)</a></div>
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/2206.07632">Jo et al.: GDSS (2022)</a></div>
+        <div class="res"><span class="rt r-yt">YT</span><a href="https://www.youtube.com/watch?v=m5JlMXenBLY">Graph Diffusion Models (Valence Labs)</a></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Flow-based Graph Models</div>
+      <div class="card-desc">Exact likelihood estimation via normalizing flows — important for probabilistic molecular design.</div>
+      <div class="chips">
+        <span class="chip">Normalizing Flows on Graphs</span>
+        <span class="chip">GraphNVP</span>
+        <span class="chip">GRF (Graph Real-valued Flow)</span>
+        <span class="chip">Equivariant Flows (GDFlow)</span>
+        <span class="chip">Masked Autoregressive Flow</span>
+        <span class="chip">Invertible GNNs</span>
+      </div>
+      <div class="res-list">
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/2010.01127">Luo et al.: GraphDF (2021)</a></div>
+        <div class="res"><span class="rt r-blog">BLOG</span><a href="https://lilianweng.github.io/posts/2018-10-13-flow-models/">Lilian Weng: Flow-based Models</a></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Equivariant Graph Neural Networks</div>
+      <div class="card-desc">3D molecular geometry requires rotation/translation equivariant networks — critical for drug design.</div>
+      <div class="chips">
+        <span class="chip">SE(3) Equivariance</span>
+        <span class="chip">E(n)-GNN (EGNN)</span>
+        <span class="chip">DimeNet / SchNet</span>
+        <span class="chip">PaiNN</span>
+        <span class="chip">Equiformer</span>
+        <span class="chip">3D Molecular Graphs</span>
+        <span class="chip">Protein Structure Prediction</span>
+      </div>
+      <div class="res-list">
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/2102.09844">Satorras et al.: E(n)-GNN / EGNN (2021)</a></div>
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/2202.09953">Liao & Smidt: Equiformer (2022)</a></div>
+        <div class="res"><span class="rt r-blog">BLOG</span><a href="https://towardsdatascience.com/equivariant-graph-neural-networks-the-basics-6779e6e94aca">Equivariant GNNs: The Basics</a></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<hr class="div">
+
+<!-- ═══════════════ PHASE 8 ═══════════════ -->
+<div class="phase ph8">
+  <div class="phase-hdr">
+    <span class="phase-tag">Phase 08</span>
+    <span class="phase-name">Applications, Self-Supervised Learning & Frontiers</span>
+    <span class="phase-dur">~6 weeks</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-title">Self-Supervised Learning on Graphs</div>
+      <div class="card-desc">Pre-training GNNs without labels — contrastive learning and masked autoencoding for graphs.</div>
+      <div class="chips">
+        <span class="chip">Graph Contrastive Learning</span>
+        <span class="chip">GraphCL / SimGRACE</span>
+        <span class="chip">Deep Graph Infomax (DGI)</span>
+        <span class="chip">Graph Augmentations</span>
+        <span class="chip">GraphMAE (Masked AE)</span>
+        <span class="chip">GCC (Cross-Graph Contrastive)</span>
+        <span class="chip">Pre-training for Molecules</span>
+      </div>
+      <div class="res-list">
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/1809.10341">Veličković et al.: DGI (2019)</a></div>
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/2205.10803">Hou et al.: GraphMAE (2022)</a></div>
+        <div class="res"><span class="rt r-blog">BLOG</span><a href="https://towardsdatascience.com/self-supervised-graph-representation-learning-overview-55cd1c2a4e2b">SSL on Graphs Overview</a></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Drug Discovery & Molecular ML</div>
+      <div class="card-desc">The biggest applied area for graph ML — molecular property prediction, drug design, protein folding.</div>
+      <div class="chips">
+        <span class="chip">SMILES to Graph</span>
+        <span class="chip">Molecular Property Prediction</span>
+        <span class="chip">Virtual Screening</span>
+        <span class="chip">De Novo Drug Design</span>
+        <span class="chip">Protein-Ligand Binding</span>
+        <span class="chip">MolBERT / Grover</span>
+        <span class="chip">AlphaFold2 Graph Usage</span>
+      </div>
+      <div class="res-list">
+        <div class="res"><span class="rt r-course">COURSE</span><a href="https://www.deeplearningforlifesciences.com/">Deep Learning for the Life Sciences (O'Reilly)</a></div>
+        <div class="res"><span class="rt r-code">CODE</span><a href="https://github.com/deepchem/deepchem">DeepChem Library (Molecular ML)</a></div>
+        <div class="res"><span class="rt r-yt">YT</span><a href="https://www.youtube.com/watch?v=5zqV_FabzEU">Valence Labs: Graph ML for Drug Discovery</a></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Recommendation Systems with GNNs</div>
+      <div class="card-desc">User-item interaction graphs — how Pinterest, Alibaba, and Uber use GNNs at massive scale.</div>
+      <div class="chips">
+        <span class="chip">PinSage (Pinterest)</span>
+        <span class="chip">LightGCN</span>
+        <span class="chip">NGCF</span>
+        <span class="chip">Bipartite User-Item Graph</span>
+        <span class="chip">Session-based Recommendation</span>
+        <span class="chip">Collaborative Filtering + GNNs</span>
+      </div>
+      <div class="res-list">
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/1806.01973">Ying et al.: PinSage (2018)</a></div>
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/2002.02126">He et al.: LightGCN (2020)</a></div>
+        <div class="res"><span class="rt r-yt">YT</span><a href="https://www.youtube.com/watch?v=2A8z0fDeGQQ">GNNs for Recommendations (YT)</a></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Social Network Analysis</div>
+      <div class="card-desc">Applying GNNs to social graphs for fraud detection, misinformation, and community analysis.</div>
+      <div class="chips">
+        <span class="chip">Fraud Detection (GNN-based)</span>
+        <span class="chip">Bot Detection</span>
+        <span class="chip">Fake News Detection</span>
+        <span class="chip">Community Detection</span>
+        <span class="chip">Influence Maximization</span>
+        <span class="chip">Link Prediction in Social Graphs</span>
+      </div>
+      <div class="res-list">
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/1911.07715">Liu et al.: GNN-based Fraud Detection</a></div>
+        <div class="res"><span class="rt r-code">CODE</span><a href="https://snap.stanford.edu/data/">SNAP: Stanford Network Datasets</a></div>
+        <div class="res"><span class="rt r-course">COURSE</span><a href="https://web.stanford.edu/class/cs224w/">Stanford CS224W (covers social graphs)</a></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Graph Foundation Models & LLMs</div>
+      <div class="card-desc">The emerging frontier: combining large language models with graph neural networks.</div>
+      <div class="chips">
+        <span class="chip">Text-Attributed Graphs</span>
+        <span class="chip">LLM + GNN Hybrid</span>
+        <span class="chip">OFA (One for All)</span>
+        <span class="chip">GraphGPT</span>
+        <span class="chip">InstructGLM</span>
+        <span class="chip">Graph as Token Sequences</span>
+        <span class="chip">Zero-shot Graph Tasks</span>
+      </div>
+      <div class="res-list">
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/2310.04560">He et al.: OFA — One for All (2023)</a></div>
+        <div class="res"><span class="rt r-paper">PAPER</span><a href="https://arxiv.org/abs/2305.19523">Tang et al.: GraphGPT (2023)</a></div>
+        <div class="res"><span class="rt r-blog">BLOG</span><a href="https://towardsdatascience.com/graph-foundation-models-a-new-paradigm-for-graph-learning-54cad6c49e7a">Graph Foundation Models Overview</a></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Build: End-to-End Graph ML Project</div>
+      <div class="card-desc">Put everything together: pick a real dataset and build, train, evaluate a full graph ML pipeline.</div>
+      <div class="chips">
+        <span class="chip">Choose OGB Dataset</span>
+        <span class="chip">Custom MPNN in PyG</span>
+        <span class="chip">Baseline: GCN / GAT / GIN</span>
+        <span class="chip">Advanced: GraphGPS</span>
+        <span class="chip">Ablation Studies</span>
+        <span class="chip">Molecule Design Challenge</span>
+        <span class="chip">Submit to OGB Leaderboard</span>
+      </div>
+      <div class="res-list">
+        <div class="res"><span class="rt r-code">CODE</span><a href="https://ogb.stanford.edu/leaderboards/">OGB Leaderboards</a></div>
+        <div class="res"><span class="rt r-code">CODE</span><a href="https://github.com/snap-stanford/ogb">OGB GitHub Starter Code</a></div>
+        <div class="res"><span class="rt r-course">COURSE</span><a href="https://web.stanford.edu/class/cs224w/">CS224W Assignments (Public)</a></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<hr class="div">
+
+<!-- ESSENTIAL BOOKS -->
+<div class="panel">
+  <div class="panel-title" style="color:var(--a1)">— Essential Books, Read in Order</div>
+  <div class="book-grid">
+    <div class="book-item">
+      <div class="book-num">01 — Foundation</div>
+      <div class="book-title">Graph Representation Learning</div>
+      <div class="book-note">William Hamilton — cs.mcgill.ca/~wlh/grl_book (free)</div>
+    </div>
+    <div class="book-item">
+      <div class="book-num">02 — Theory</div>
+      <div class="book-title">Networks, Crowds & Markets</div>
+      <div class="book-note">Easley & Kleinberg — cs.cornell.edu (free)</div>
+    </div>
+    <div class="book-item">
+      <div class="book-num">03 — Deep Learning</div>
+      <div class="book-title">Deep Learning on Graphs</div>
+      <div class="book-note">Yao Ma & Jiliang Tang — Cambridge University Press</div>
+    </div>
+    <div class="book-item">
+      <div class="book-num">04 — Molecules</div>
+      <div class="book-title">Deep Learning for the Life Sciences</div>
+      <div class="book-note">Ramsundar et al. — O'Reilly</div>
+    </div>
+    <div class="book-item">
+      <div class="book-num">05 — Mathematics</div>
+      <div class="book-title">Spectral Graph Theory</div>
+      <div class="book-note">Fan Chung — math.ucsd.edu/~fan/research/cb/ (free)</div>
+    </div>
+    <div class="book-item">
+      <div class="book-num">06 — Production</div>
+      <div class="book-title">Graph Neural Networks: Foundations, Frontiers, & Applications</div>
+      <div class="book-note">Wu et al. — Springer (available via Springer Link)</div>
+    </div>
+  </div>
+</div>
+
+<!-- KEY CHANNELS -->
+<div class="panel">
+  <div class="panel-title" style="color:var(--a2)">— Must-Follow Channels & Resources</div>
+  <div class="channels-grid">
+    <div class="ch-item"><span class="rt r-course">COURSE</span><a href="https://web.stanford.edu/class/cs224w/">Stanford CS224W (free slides + YT)</a></div>
+    <div class="ch-item"><span class="rt r-yt">YT</span><a href="https://www.youtube.com/@PetarVelickovic">Petar Veličković (GAT author)</a></div>
+    <div class="ch-item"><span class="rt r-yt">YT</span><a href="https://www.youtube.com/@ValenceLabs">Valence Labs (Drug Discovery)</a></div>
+    <div class="ch-item"><span class="rt r-yt">YT</span><a href="https://www.youtube.com/@AleksaGordic">Aleksa Gordić — AI Epiphany</a></div>
+    <div class="ch-item"><span class="rt r-blog">BLOG</span><a href="https://distill.pub/">Distill.pub (visual explanations)</a></div>
+    <div class="ch-item"><span class="rt r-blog">BLOG</span><a href="https://lilianweng.github.io/">Lilian Weng's Blog</a></div>
+    <div class="ch-item"><span class="rt r-blog">BLOG</span><a href="https://towardsdatascience.com/tagged/graph-neural-networks">TDS: Graph Neural Networks tag</a></div>
+    <div class="ch-item"><span class="rt r-code">CODE</span><a href="https://github.com/snap-stanford/ogb">Stanford OGB Benchmark</a></div>
+    <div class="ch-item"><span class="rt r-code">CODE</span><a href="https://github.com/benedekrozemberczki/pytorch_geometric_temporal">PyG Temporal Library</a></div>
+    <div class="ch-item"><span class="rt r-paper">PAPER</span><a href="https://paperswithcode.com/task/graph-classification">Papers With Code: Graph Tasks</a></div>
+    <div class="ch-item"><span class="rt r-course">COURSE</span><a href="https://www.udemy.com/course/graph-neural-networks/">Udemy: GNN from Scratch</a></div>
+    <div class="ch-item"><span class="rt r-blog">BLOG</span><a href="https://theaisummer.com/graph-convolutional-networks/">AI Summer: GNN Tutorials</a></div>
+  </div>
+</div>
+
+<footer>
+  <strong>Graph ML Roadmap</strong> &nbsp;·&nbsp; Graph Theory → GCN → GAT → Graph Transformers → Generative Models &nbsp;·&nbsp; ~16 months
+</footer>
+
+</div>
+</body>
+</html>
